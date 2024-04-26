@@ -1,0 +1,40 @@
+digraph {
+	node [shape=Circle]
+	<__main__.Node object at 0x7218172adbd0> [label=8]
+	node [fillcolor=lightblue shape=circle style=filled]
+	<__main__.Node object at 0x7218170b0a50> [label=2]
+	<__main__.Node object at 0x7218172adbd0> -> <__main__.Node object at 0x7218170b0a50>
+	<__main__.Node object at 0x7218170b0a50> [label=2]
+	node [fillcolor=lightblue shape=circle style=filled]
+	<__main__.Node object at 0x7218172adc10> [label=1]
+	<__main__.Node object at 0x7218170b0a50> -> <__main__.Node object at 0x7218172adc10>
+	<__main__.Node object at 0x7218172adc10> [label=1]
+	node [fillcolor=white shape=circle style=filled]
+	<__main__.Node object at 0x7218172add10> [label=5]
+	<__main__.Node object at 0x7218170b0a50> -> <__main__.Node object at 0x7218172add10>
+	<__main__.Node object at 0x7218172add10> [label=5]
+	node [fillcolor=white shape=circle style=filled]
+	<__main__.Node object at 0x721816fc6d90> [label=6]
+	<__main__.Node object at 0x7218172add10> -> <__main__.Node object at 0x721816fc6d90>
+	<__main__.Node object at 0x721816fc6d90> [label=6]
+	node [fillcolor=white shape=circle style=filled]
+	<__main__.Node object at 0x7218172adc50> [label=14]
+	<__main__.Node object at 0x7218172adbd0> -> <__main__.Node object at 0x7218172adc50>
+	<__main__.Node object at 0x7218172adc50> [label=14]
+	node [fillcolor=lightblue shape=circle style=filled]
+	<__main__.Node object at 0x7218172aec10> [label=10]
+	<__main__.Node object at 0x7218172adc50> -> <__main__.Node object at 0x7218172aec10>
+	<__main__.Node object at 0x7218172aec10> [label=10]
+	node [fillcolor=lightblue shape=circle style=filled]
+	<__main__.Node object at 0x721816fc7550> [label=9]
+	<__main__.Node object at 0x7218172aec10> -> <__main__.Node object at 0x721816fc7550>
+	<__main__.Node object at 0x721816fc7550> [label=9]
+	node [fillcolor=white shape=circle style=filled]
+	<__main__.Node object at 0x7218172ae750> [label=12]
+	<__main__.Node object at 0x7218172aec10> -> <__main__.Node object at 0x7218172ae750>
+	<__main__.Node object at 0x7218172ae750> [label=12]
+	node [fillcolor=white shape=circle style=filled]
+	<__main__.Node object at 0x7218172adc90> [label=13]
+	<__main__.Node object at 0x7218172ae750> -> <__main__.Node object at 0x7218172adc90>
+	<__main__.Node object at 0x7218172adc90> [label=13]
+}
