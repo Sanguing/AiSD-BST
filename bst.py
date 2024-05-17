@@ -1,8 +1,9 @@
 from visualize import display_tree
+import random
+import time
+import sys
 
-#TO DO: 
-    # - ścieżki odwiedzin poszczególnych węzłów w przypadku operacji wyszukiwania, usunięcia i rotowania.
-    # - poprawić balansowanie
+sys.setrecursionlimit(10000)
 
 class BSTNode:
     def __init__(self, val=None):
@@ -34,20 +35,21 @@ class BSTNode:
 
     def get_min(self) -> int:
         current = self
-        print("Path: ", current.val, end = ' ')
+        # print("Path: ", current.val, end = ' ')
         while current.left is not None:
             current = current.left
-            print(' -> ', current.val, end = ' ')
+            # print(' -> ', current.val, end = ' ')
         return current.val
 
 
     def get_max(self) -> int:
         current = self
-        print("Path: ", current.val, end = ' ')
+        # print("Path: ", current.val, end = ' ')
         while current.right is not None:
             current = current.right
-            print(' -> ', current.val, end = ' ')
+            # print(' -> ', current.val, end = ' ')
         return current.val
+
     
     def delete(self, val):
         if self == None:
@@ -72,6 +74,7 @@ class BSTNode:
         self.right = self.right.delete(min_larger_node.val)
         return self
 
+
     def inorder(self, vals=[]):
         if self.left is not None:
             self.left.inorder(vals)
@@ -80,8 +83,11 @@ class BSTNode:
         if self.right is not None:
             self.right.inorder(vals)
         return vals
+
     
     def preorder(self, vals=[]):
+        if vals is None:
+            vals = []
         if self.val is not None:
             vals.append(self.val)
         if self.left is not None:
@@ -89,6 +95,7 @@ class BSTNode:
         if self.right is not None:
             self.right.preorder(vals)
         return vals
+
     
     def postorder(self, vals=[]):
         if self.right is not None:
@@ -98,6 +105,7 @@ class BSTNode:
         if self.val is not None:
             vals.append(self.val)
         return vals
+
     
     def find_node_by_key(self, key):
         if self.val == key:
@@ -108,6 +116,7 @@ class BSTNode:
             return self.right.find_node_by_key(key)
         else:
             return None
+
     
     def subtree_preorder(self, start_node=None, vals=[]):
         if start_node is None:
@@ -120,123 +129,151 @@ class BSTNode:
             self.right.subtree_preorder(start_node = start_node.right, vals = vals)
         return vals
 
-    def right_rotation(self):
-        if self.left is None:
-            return self
-        
-        temp = self.left
-        self.left = temp.right
-        temp.right = self
-        return temp
+
+def storeBSTNodes(root,nodes):
+
+    if not root:
+        return
+     
+    storeBSTNodes(root.left,nodes)
+    nodes.append(root)
+    storeBSTNodes(root.right,nodes)
+
+
+def buildTreeUtil(nodes,start,end):
+     
+    if start>end:
+        return None
+ 
+    mid=(start+end)//2
+    node=nodes[mid]
+ 
+    node.left=buildTreeUtil(nodes,start,mid-1)
+    node.right=buildTreeUtil(nodes,mid+1,end)
+    return node
+ 
+ 
+def buildTree(root):
+     
+    nodes=[]
+    storeBSTNodes(root,nodes)
+ 
+    n=len(nodes)
+    return buildTreeUtil(nodes,0,n-1)
+
+
+def preOrder(root):
+    if not root:
+        return
+    print("{} ".format(root.val),end="")
+    preOrder(root.left)
+    preOrder(root.right)
     
-    @staticmethod
-    def dsw_balance(root):
-        dummy_head = BSTNode()
-        dummy_head.right = root
-        current = dummy_head
-        
-        while current.right:
-            if current.right.left:
-                current.right = current.right.right_rotation()
-                current = current.right
-            else:
-                current = current.right
-
-        n = 0
-        current = dummy_head.right
-        while current:
-            n += 1
-            current = current.right
-
-        m = 2 ** (n.bit_length()) - 1 - n  # Number of dummy nodes to add
-        current = dummy_head.right
-        for _ in range(m):
-            current = current.right_rotation()
-            current.right = current.right_rotation()
-        root = dummy_head.right.right_rotation()
-        return root
-        
 
 if __name__ == '__main__':
     
-
-    bst = BSTNode()    
-    values = [8, 2, 5, 14, 1, 10, 12, 13, 6, 9]
-    print("================================")
-    print("Initial values: ", values)
-    print("================================")
-    print("Tree Visualization: ")
+    size = 25000
+    k = 2000
+    creation_time = 0
+    min_time = 0 
+    inorder_time = 0
+    balancing_time = 0
     
-    for value in values:
-        bst.insert(value)
+    for _ in range(10):
         
-    display_tree(bst)
-    print("================================")
-
-    print("\nMaximum value in BST: ", bst.get_max())
-    print("================================")
-    print("\nMinimum value in BST: ", bst.get_min())
-    print("================================")
-    
-    #DELETE NODE IMPLEMENTATION
-    # n = 3
-    s = []
-    
-    for i in range(len(s)):
-        bst.delete(s[i])
-    
-    print("TREE VISUALIZATION AFTER NODE DELETIONS(S): ")
-    display_tree(bst)
-    print("================================")
-    
-    # INORDER
-    
-    in_order = bst.inorder()
-    print("BST ELEMENTS IN_ORDER:")
-    print(in_order)
-    print("================================")
-    
-    # PREORDER
-    
-    pre_order = bst.preorder()
-    print("BST ELEMENTS IN PRE_ORDER:")
-    print(pre_order)
-    print("================================")
-    
-    # POSTORDER
-    
-    post_order = bst.postorder()
-    print("BST ELEMENTS IN POST_ORDER:")
-    print(post_order)
-    print("================================")
-    
-    '''
-        # usuwanie element po elemencie w kolejności POSTORDER
-    for a in post_order:
-        bst.delete(a)
-  
+        bst = BSTNode()
+        values = []
+        for _ in range(size):
+            values.append(random.randint(1, k))
         
-    display_tree(bst)
-    print("================================")
-    '''
+        values = sorted(values, reverse=True) 
+
+            
+        # print("================================")
+        # print("Initial values: ", values)
+        # print("================================")
+        # print("Tree Visualization: ")
+        
+        t1 = time.perf_counter()
+        for value in values:
+            bst.insert(value)
+        t2 = time.perf_counter()
+        creation_time += t2 - t1
+            
+        # display_tree(bst)
+        # print("================================")
+        # print("\nMaximum value in BST: ", bst.get_max())
+        # print("================================")
+        t1 = time.perf_counter()
+        print("\nMinimum value in BST: ", bst.get_min())
+        t2 = time.perf_counter()
+        min_time += t2 - t1
+        # print("================================")
+        
+        #DELETE NODE IMPLEMENTATION
+        # n = 3
+        '''
+        s = []
+        
+        for i in range(len(s)):
+            bst.delete(s[i])
+        
+        print("TREE VISUALIZATION AFTER NODE DELETIONS(S): ")
+        display_tree(bst)
+        print("================================")
+        '''
+        
+        # INORDER
+        t1 = time.perf_counter()
+        in_order = bst.inorder()
+        t2 = time.perf_counter()
+        inorder_time += t2 - t1
+        
+        '''
+        print("BST ELEMENTS IN_ORDER:")
+        print(in_order)
+        print("================================")
+        # PREORDER
+        pre_order = bst.preorder()
+        print("BST ELEMENTS IN PRE_ORDER:")
+        print(pre_order)
+        print("================================")
+        # POSTORDER
+        post_order = bst.postorder()
+        print("BST ELEMENTS IN POST_ORDER:")
+        print(post_order)
+        print("================================")
+        
+            # usuwanie element po elemencie w kolejności POSTORDER
+        for a in post_order:
+            bst.delete(a)
     
-    # PREORDER STARTING FROM CERTAIN NODE
-    
-    x_key = 14
-    x_node = bst.find_node_by_key(x_key)
-    pre_order_subtree = bst.subtree_preorder(start_node = x_node)
-    print("BST ELEMENTS IN PRE_ORDER STARTING FROM CERTAIN NODE: ")
-    print(pre_order_subtree)
-    print("================================")
-    
-    
-    # RÓWNOWAŻENIE DRZEWA PRZEZ USUWANIE KORZENIA
-    print("PREORDER BEFORE BALANCING: ")
-    print(pre_order)
-    balanced_bst = BSTNode.dsw_balance(bst)
-    balanced_pre_order = balanced_bst.preorder()
-    print("PREORDER AFTER BALANCING:")
-    print(balanced_pre_order)
-    print("================================")
-    print("TREE AFTER BALANCING: ")
-    display_tree(balanced_bst)
+            
+        display_tree(bst)
+        print("================================")
+        
+        
+        # PREORDER STARTING FROM CERTAIN NODE
+        x_key = 14
+        x_node = bst.find_node_by_key(x_key)
+        pre_order_subtree = bst.subtree_preorder(start_node = x_node)
+        print("BST ELEMENTS IN PRE_ORDER STARTING FROM CERTAIN NODE: ")
+        print(pre_order_subtree)
+        print("================================")
+        # BALANCING BST
+        print("PREORDER BEFORE BALANCING: ")
+        print(pre_order)
+        print("TREE DISPLAY:")
+        display_tree(bst)
+        '''
+        
+        t1 = time.perf_counter()
+        root = buildTree(bst)
+        t2 = time.perf_counter()
+        balancing_time += t2 - t1
+        # preOrder(root)
+        # print()
+        # display_tree(root)
+        
+    print(f"{creation_time/10}\n{min_time/10}\n{inorder_time/10}\n{balancing_time/10}")
+

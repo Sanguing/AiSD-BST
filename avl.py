@@ -1,4 +1,9 @@
 from visualize import display_tree_AVL
+import random
+import time
+import sys
+
+sys.setrecursionlimit(10000)
 
 class AVLNode:
     def __init__(self, key, val=None, bf=0):
@@ -21,10 +26,6 @@ class AVLTree:
             return 0
         else:
             return root.height
-    
-    
-    def get_balance(self, root) -> int:
-        return self.get_height(root.left) - self.get_height(root.right)
     
     
     def insert(self, key, val=None):
@@ -129,19 +130,19 @@ class AVLTree:
     
     def get_min(self) -> int:
         current = self.root
-        print("Path: ", current.val, end = ' ')
+        # print("Path: ", current.val, end = ' ')
         while current.left is not None:
             current = current.left
-            print(' -> ', current.val, end = ' ')
+            # print(' -> ', current.val, end = ' ')
         return current.val
     
 
     def get_max(self) -> int:
         current = self.root
-        print("Path: ", current.val, end = ' ')
+        # print("Path: ", current.val, end = ' ')
         while current.right is not None:
             current = current.right
-            print(' -> ', current.val, end = ' ')
+            # print(' -> ', current.val, end = ' ')
         return current.val
     
     # same as get_min but return obj not value
@@ -231,73 +232,95 @@ class AVLTree:
     
 if __name__ == "__main__":
     
-    elements = [8, 2, 5, 14, 10, 12, 13, 6, 9]
+    size = 50000
+    k = 2000
+    elements = []
 
-    AVL = AVLTree()
-     
-    print("================================")
-    print("Initial values: ", elements)
     
-    print("================================")
-    print("After sorting: ")
-    elements = sorted(elements)
-    print("Sorted elements: ", elements)
+    creation_time = 0
+    min_time = 0 
+    inorder_time = 0
     
-    print("================================")
-    print("AVL visualization: ")
-    
-    for element in elements:
-        AVL.insert(element)
+    for _ in range(10):
+        
+        AVL = AVLTree()
+        elements = []
+        for _ in range(size):
+            elements.append(random.randint(1, k))
+        
+        # print("================================")
+        # print("Initial values: ", elements)
+        
+        # print("================================")
+        # print("After sorting: ")
+        elements = sorted(elements)
+        # print("Sorted elements: ", elements)
+        
+        print("================================")
+        print("AVL visualization: ")
+        
+        t1 = time.perf_counter()
+        for element in elements:
+            AVL.insert(element)
+        t2 = time.perf_counter()
+        creation_time += t2 - t1
 
-    # VISUALIZATION
-    display_tree_AVL(AVL.root)
+        # VISUALIZATION
+        # display_tree_AVL(AVL.root)
+        
+        # MIN-MAX
+        # print("================================")
+        # print("\nMaximum value in AVL: ", AVL.get_max())
+        
+        print("================================")
+        t1 = time.perf_counter()
+        print("\nMinimum value in AVL: ", AVL.get_min())
+        t2 = time.perf_counter()
+        min_time += t2 - t1
+        
+        # DELETE NODE IMPLEMENTATION
+        '''
+        # n = 3
+        s = [10, 5]
+        print("================================")
+        print("TREE VISUALIZATION AFTER NODE DELETION(S): ")
+        for i in range(len(s)):
+            AVL.delete(s[i])
+        display_tree_AVL(AVL.root)
+        print("================================")
+        '''
+        
+        # IN-ORDER
+        print("================================")
+        t1 = time.perf_counter()
+        in_order = AVL.inorder(AVL.root)
+        t2 = time.perf_counter()
+        inorder_time += t2 - t1
+        # print("IN-ORDER TRAVERSE OF AVL: ", in_order)
+        
+        '''
+        # PRE-ORDER
+        print("================================")
+        pre_order = AVL.preorder(AVL.root)
+        print("PRE-ORDER TRAVERS OF AVL: ", pre_order)
+        
+        # POST-ORDER
+        print("================================")
+        post_order = AVL.postorder(AVL.root)
+        print("POST-ORDER TRAVERSE OF AVL: ", post_order)
+        
+            # DELETION IN POST-ORDER:
+        print("AVL visualization")
+        for element in post_order:
+            AVL.delete(element)
+        display_tree_AVL(AVL.root)
+        
+        # PRE-ORDER STARTING FROM CERTAIN NODE
+        print("================================")
+        x_key = 13
+        x_node = AVL.find_node_by_key(AVL.root, x_key)
+        pre_order_subtree = AVL.subtree_preorder(AVL.root, start_node = x_node)
+        print("AVL ELEMENTS IN PRE_ORDER STARTING FROM CERTAIN NODE: ", pre_order_subtree)
+        '''
     
-    # MIN-MAX
-    print("================================")
-    print("\nMaximum value in AVL: ", AVL.get_max())
-    
-    print("================================")
-    print("\nMinimum value in AVL: ", AVL.get_min())
-    
-    # DELETE NODE IMPLEMENTATION
-    '''
-    # n = 3
-    s = [10, 5]
-    print("================================")
-    print("TREE VISUALIZATION AFTER NODE DELETION(S): ")
-    for i in range(len(s)):
-        AVL.delete(s[i])
-    display_tree_AVL(AVL.root)
-    print("================================")
-    '''
-    
-    # IN-ORDER
-    print("================================")
-    in_order = AVL.inorder(AVL.root)
-    print("IN-ORDER TRAVERSE OF AVL: ", in_order)
-    
-    # PRE-ORDER
-    print("================================")
-    pre_order = AVL.preorder(AVL.root)
-    print("PRE-ORDER TRAVERS OF AVL: ", pre_order)
-    
-    # POST-ORDER
-    print("================================")
-    post_order = AVL.postorder(AVL.root)
-    print("POST-ORDER TRAVERSE OF AVL: ", post_order)
-    
-    '''
-        # DELETION IN POST-ORDER:
-    print("AVL visualization")
-    for element in post_order:
-        AVL.delete(element)
-    display_tree_AVL(AVL.root)
-    '''
-    
-    # PRE-ORDER STARTING FROM CERTAIN NODE
-    print("================================")
-    x_key = 13
-    x_node = AVL.find_node_by_key(AVL.root, x_key)
-    pre_order_subtree = AVL.subtree_preorder(AVL.root, start_node = x_node)
-    print("AVL ELEMENTS IN PRE_ORDER STARTING FROM CERTAIN NODE: ", pre_order_subtree)
-    
+    print(f"{creation_time/10}\n{min_time/10}\n{inorder_time/10}")
